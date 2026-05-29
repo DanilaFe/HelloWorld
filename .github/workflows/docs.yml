@@ -1,0 +1,22 @@
+name: Publish Documentation
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  publish-docs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish docs
+        id: publish
+        uses: DanilaFe/publish-mason-doc@main
